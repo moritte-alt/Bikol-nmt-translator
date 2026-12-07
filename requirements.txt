@@ -1,0 +1,11 @@
+torch
+transformers>=4.41
+peft
+accelerate
+sentencepiece
+sacrebleu
+fastapi
+uvicorn
+pandas
+matplotlib
+requests
