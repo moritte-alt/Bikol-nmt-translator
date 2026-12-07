@@ -1,0 +1,11 @@
+system,direction,BLEU,chrF++,TER
+zero-shot NLLB,bcl_North -> eng_Latn,11.58,38.43,85.65
+zero-shot NLLB,bcl_South -> eng_Latn,13.44,40.78,79.94
+zero-shot NLLB,eng_Latn -> bcl_North,4.61,34.25,90.39
+zero-shot NLLB,eng_Latn -> bcl_South,6.1,36.9,82.62
+LoRA fine-tuned,bcl_North -> eng_Latn,44.03,65.68,37.85
+LoRA fine-tuned,bcl_South -> eng_Latn,45.11,66.86,36.11
+LoRA fine-tuned,eng_Latn -> bcl_North,44.13,67.72,40.07
+LoRA fine-tuned,eng_Latn -> bcl_South,38.69,63.96,43.8
+zero-shot NLLB,ALL (mean),8.93,37.59,84.65
+LoRA fine-tuned,ALL (mean),42.99,66.05,39.46

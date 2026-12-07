@@ -1,0 +1,12 @@
+Corpus: 1,500 aligned sentence triples (English / Virac Bikol / Bagamanoc Bikol).
+
+English sentences: found through Google search, produced with an AI tool, and written by the team.
+  [FILL: AI tool name, and how many sentences came from each of the three ways]
+
+Virac translations: partly by an acquaintance from Virac (a native speaker), partly written by the team
+  because not enough Virac speakers were available to help.
+Bagamanoc translations: by a team member from Bagamanoc (a native speaker).
+
+Permission: the native speakers who helped were asked directly and agreed verbally.
+No names or personal data are stored in the corpus.
+Domain: mostly farming and rural life (as seen in the sentences inspected).
