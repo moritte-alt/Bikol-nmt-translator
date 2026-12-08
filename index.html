@@ -34,7 +34,17 @@
       </div></div>
     </div>
   </div>
+  <div id="offline" class="alert alert-warning py-2 mt-3 d-none">
+    <strong>Offline preview.</strong> The translation server (FastAPI + LoRA model) is not running on this page,
+    so the Translate button cannot translate here. Run the API locally to translate live (see the README).
+    The examples below are outputs recorded from the fine-tuned model.
+  </div>
   <div id="msg" class="mt-3"></div>
+
+  <div class="card mt-3"><div class="card-body">
+    <h2 class="h6">Recorded examples (from the fine-tuned model)</h2>
+    <div id="examples" class="list-group list-group-flush"></div>
+  </div></div>
 
   <div class="modal fade" id="fb" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
     <div class="modal-header"><h5 class="modal-title">Report inaccurate translation</h5>
@@ -56,14 +66,53 @@ let last = null;
 
 function showMsg(text, kind) { $("msg").innerHTML = '<div class="alert alert-' + kind + ' py-2">' + text + '</div>'; }
 
-async function init() {
-  const r = await fetch("api/v1/languages");
-  const langs = (await r.json()).languages;
+const FALLBACK_LANGS = [
+  {code: "eng_Latn", label: "English"},
+  {code: "bcl_South", label: "Virac Bikol (Southern Catanduanes)"},
+  {code: "bcl_North", label: "Bagamanoc Bikol (Northern Catanduanes)"}
+];
+const EXAMPLES = [
+  {src: "bcl_North", tgt: "eng_Latn", text: "Hinari ning ama ko yung mga awot sa bukid kada ardaw.", out: "My father removes weeds from the field every day."},
+  {src: "eng_Latn", tgt: "bcl_South", text: "my father is a farmer", out: "Palauma ang ama ko."},
+  {src: "bcl_South", tgt: "eng_Latn", text: "Palaoma ang ama ko.", out: "My father is a farmer."},
+  {src: "eng_Latn", tgt: "bcl_North", text: "Farmers near the sea grow coconut and root crops.", out: "Nagatinaman yung mga paraoma harani sa dagat ning niyog buda ugat na tinaman."}
+];
+let apiOnline = true;
+
+function fillLanguages(langs) {
   for (const sel of [$("src"), $("tgt")]) {
     sel.innerHTML = langs.map(l => '<option value="' + l.code + '">' + l.label + '</option>').join("");
   }
   $("src").value = "eng_Latn";
   $("tgt").value = "bcl_North";
+}
+
+function labelOf(code) { return (FALLBACK_LANGS.find(l => l.code === code) || {label: code}).label; }
+
+function showExamples() {
+  $("examples").innerHTML = EXAMPLES.map((e, i) =>
+    '<button type="button" class="list-group-item list-group-item-action" data-i="' + i + '">' +
+    '<span class="small text-muted">' + labelOf(e.src) + ' &rarr; ' + labelOf(e.tgt) + '</span><br>' +
+    e.text + '</button>').join("");
+  document.querySelectorAll("#examples button").forEach(b => b.onclick = () => {
+    const e = EXAMPLES[+b.dataset.i];
+    $("src").value = e.src; $("tgt").value = e.tgt;
+    $("input").value = e.text; $("output").value = e.out;
+    $("badges").textContent = "recorded example";
+  });
+}
+
+async function init() {
+  showExamples();
+  try {
+    const r = await fetch("api/v1/languages");
+    if (!r.ok) throw new Error("status " + r.status);
+    fillLanguages((await r.json()).languages);
+  } catch (e) {
+    apiOnline = false;
+    fillLanguages(FALLBACK_LANGS);
+    $("offline").classList.remove("d-none");
+  }
 }
 
 async function translate() {
@@ -78,7 +127,7 @@ async function translate() {
         body: JSON.stringify({source_text: text, source_lang: $("src").value, target_lang: $("tgt").value})
       });
     } catch (e) {
-      showMsg("Could not reach the API. The server may have stopped: re-run the check/restart cell above this page.", "danger");
+      showMsg("Could not reach the translation server. Start it locally (see the README), or click a recorded example below.", "danger");
       return;
     }
     const raw = await r.text();
