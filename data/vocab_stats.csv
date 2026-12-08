@@ -1,0 +1,4 @@
+column,sentences,tokens,types,TTR,hapax_%_of_types,len_mean,len_median,len_std,len_min,len_p95,len_max
+English,1500,15386,2036,0.1323,43.1,10.26,10.0,1.7,6,13.0,18
+Virac,1500,20043,1728,0.0862,46.1,13.36,13.0,2.76,5,18.0,23
+Bagamanoc,1500,20489,1963,0.0958,51.6,13.66,14.0,2.78,6,18.0,22
