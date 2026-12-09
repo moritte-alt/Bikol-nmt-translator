@@ -100,9 +100,8 @@ async def http_error(request, exc):
     return JSONResponse(status_code=exc.status_code, content={"status": "error", "detail": exc.detail})
 
 
-app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 
 
 @app.get("/")
 def index():
-    return FileResponse(HERE / "static" / "index.html")
+    return FileResponse(HERE / "index.html")
