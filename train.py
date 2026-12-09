@@ -8,7 +8,7 @@ from transformers import (AutoTokenizer, AutoModelForSeq2SeqLM, DataCollatorForS
 from peft import LoraConfig, TaskType, get_peft_model
 
 p = argparse.ArgumentParser()
-p.add_argument("--project", default="bikol_nmt")
+p.add_argument("--project", default=".")
 p.add_argument("--epochs", type=int, default=20)          # instructions: 15-30
 p.add_argument("--rank", type=int, default=16)            # instructions: 8-16
 p.add_argument("--alpha", type=int, default=32)           # instructions: 16-32
