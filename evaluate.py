@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT))
 from bikol_common import DIALECT_COL, DIRECTIONS
 from translator import Translator
 
-ADAPTER = ROOT / "outputs" / "lora_adapter"
+_trained = ROOT / "outputs" / "lora_adapter"
+ADAPTER = _trained if _trained.exists() else ROOT
 RESULTS = ROOT / "results"; RESULTS.mkdir(exist_ok=True)
 test = pd.read_csv(ROOT / "data" / "test.csv", dtype=str, keep_default_na=False)
 print("test sentences:", len(test), "| directions:", len(DIRECTIONS))
