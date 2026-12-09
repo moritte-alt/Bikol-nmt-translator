@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np, pandas as pd, torch
 from sacrebleu.metrics import BLEU, CHRF, TER
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "app"))
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
 from bikol_common import DIALECT_COL, DIRECTIONS
 from translator import Translator
 
