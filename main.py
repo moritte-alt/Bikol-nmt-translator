@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parent))
 from bikol_common import LANG_LABEL, NLLB_TOKEN
 from translator import Translator
 
-ADAPTER_DIR = Path(os.environ.get("ADAPTER_DIR", HERE.parent / "outputs" / "lora_adapter"))
+ADAPTER_DIR = Path(os.environ.get("ADAPTER_DIR", HERE))
 DB_PATH = Path(os.environ.get("FEEDBACK_DB", HERE / "feedback.db"))
 state = {}
 
